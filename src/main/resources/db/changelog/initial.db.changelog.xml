@@ -1,0 +1,97 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-latest.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <changeSet author="Ashok (generated)" id="1754914887405-1">
+        <createTable tableName="product_group">
+            <column autoIncrement="true" name="product_group_id" type="INT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="created_on" type="datetime(6)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_modified_date" type="datetime(6)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="product_group_name" type="VARCHAR(100)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="product_group_description" type="VARCHAR(255)"/>
+            <column name="updated_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="Ashok (generated)" id="1754914887405-2">
+        <createTable tableName="product_group_aud">
+            <column name="REV" type="INT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="REVTYPE" type="TINYINT(3)"/>
+            <column name="product_group_id" type="INT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="created_on" type="datetime(6)"/>
+            <column name="last_modified_date" type="datetime(6)"/>
+            <column name="product_group_name" type="VARCHAR(100)"/>
+            <column name="created_by" type="VARCHAR(255)"/>
+            <column name="product_group_description" type="VARCHAR(255)"/>
+            <column name="updated_by" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="Ashok (generated)" id="1754914887405-3">
+        <createTable tableName="product">
+            <column name="product_group_id" type="INT"/>
+            <column autoIncrement="true" name="product_id" type="INT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="created_on" type="datetime(6)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="last_modified_date" type="datetime(6)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="product_code" type="VARCHAR(20)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="product_name" type="VARCHAR(30)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_active" type="BIT(1)"/>
+            <column name="created_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="updated_by" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+    <changeSet author="Ashok (generated)" id="1754914887405-4">
+        <createTable tableName="product_aud">
+            <column name="REV" type="INT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="REVTYPE" type="TINYINT(3)"/>
+            <column name="product_group_id" type="INT"/>
+            <column name="product_id" type="INT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="created_on" type="datetime(6)"/>
+            <column name="last_modified_date" type="datetime(6)"/>
+            <column name="product_code" type="VARCHAR(20)"/>
+            <column name="product_name" type="VARCHAR(30)"/>
+            <column name="is_active" type="BIT(1)"/>
+            <column name="created_by" type="VARCHAR(255)"/>
+            <column name="updated_by" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+    <changeSet author="Ashok (generated)" id="1754914887405-23">
+        <createTable tableName="revinfo">
+            <column autoIncrement="true" name="REV" type="INT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="REVTSTMP" type="BIGINT"/>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>
